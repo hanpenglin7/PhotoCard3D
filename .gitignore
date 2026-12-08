@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+node_modules/
+.venv/
+__pycache__/
+src/viewer-script-raw.js
+src/extract_viewer.py

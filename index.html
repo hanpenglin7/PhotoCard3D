@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Upload one or two photos and generate a flippable 3D card as a single HTML file.">
+  <title>Photo Card 3D</title>
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="brand">Photo Card 3D</p>
+      <h1>Turn photos into a flippable 3D card</h1>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="setup-title">
+        <h2 id="setup-title">Setup</h2>
+
+        <div class="seg" role="group" aria-label="Single or double sided">
+          <button type="button" id="mode-single" class="active" aria-pressed="true">Single</button>
+          <button type="button" id="mode-dual" aria-pressed="false">Double</button>
+        </div>
+
+        <div class="uploads">
+          <div class="drop" id="drop-front" tabindex="0" role="button" aria-label="Upload front">
+            <input id="front-input" type="file" accept="image/*" hidden>
+            <span class="drop-label">Front</span>
+            <span class="drop-hint">Click or drop a photo</span>
+            <img id="front-preview" alt="" hidden>
+          </div>
+          <div class="drop" id="drop-back" tabindex="0" role="button" aria-label="Upload back" data-back>
+            <div id="back-field">
+              <input id="back-input" type="file" accept="image/*" hidden>
+              <span class="drop-label">Back</span>
+              <span class="drop-hint">Click or drop a photo</span>
+              <img id="back-preview" alt="" hidden>
+            </div>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Title</span>
+          <input id="title" type="text" maxlength="40" placeholder="Photo Card" value="Photo Card">
+        </label>
+
+        <div class="row2">
+          <label class="field">
+            <span>Front button</span>
+            <input id="cover-label" type="text" maxlength="16" value="Front">
+          </label>
+          <label class="field">
+            <span>Back button</span>
+            <input id="text-label" type="text" maxlength="16" value="Back">
+          </label>
+        </div>
+
+        <label class="check">
+          <input id="portrait" type="checkbox">
+          <span>Rotate front 90° clockwise (for portrait cards shot in landscape)</span>
+        </label>
+        <label class="check">
+          <input id="confetti" type="checkbox" checked>
+          <span>Play confetti on first open</span>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="preview-btn" class="primary">Preview</button>
+          <button type="button" id="download-html">Download .html</button>
+          <button type="button" id="download-htm">Download .htm</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <section class="preview-wrap" aria-labelledby="preview-title">
+        <h2 id="preview-title">Preview</h2>
+        <iframe id="preview-frame" title="3D card preview" hidden></iframe>
+        <p class="preview-empty" id="preview-empty">Your 3D card will appear here after you hit Preview.</p>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+  <script>
+    const frame = document.getElementById('preview-frame');
+    const empty = document.getElementById('preview-empty');
+    const obs = new MutationObserver(() => {
+      empty.hidden = !frame.hidden;
+    });
+    obs.observe(frame, { attributes: true, attributeFilter: ['hidden'] });
+  </script>
+</body>
+</html>
